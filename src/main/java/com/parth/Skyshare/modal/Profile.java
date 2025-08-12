@@ -1,0 +1,34 @@
+package com.parth.Skyshare.modal;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.Instant;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Document(collection = "profiles")
+public class Profile {
+
+    @Id
+    private String id;
+    private String clerkId;
+    @Indexed(unique = true)
+    private String email;
+    private String firstname;
+    private String lastname;
+    private Integer credits;
+    private String photoUrl;
+    @CreatedDate
+    private Instant createdAt;
+
+
+}
